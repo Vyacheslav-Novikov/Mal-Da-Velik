@@ -165,10 +165,6 @@
   }
 }
 
-.home .story {
-  padding-top: 0;
-}
-
 .home .photo-gallery {
   background: var(--home-mint);
 }
@@ -226,5 +222,206 @@
 
   .activity-preview-picture {
     aspect-ratio: 1.8;
+  }
+}
+
+.parent-shortcuts a {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 44px;
+  color: var(--plum);
+  font-weight: 700;
+  line-height: 1.28;
+  text-decoration: none;
+}
+
+.parent-shortcuts a:hover {
+  text-decoration: underline;
+  text-underline-offset: .18em;
+}
+
+.home-advantages {
+  padding-bottom: 0;
+}
+
+.home-advantages-grid,
+.home-admission-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(12px, 1.7vw, 22px);
+}
+
+.home-advantages-grid article,
+.home-admission-grid article {
+  padding: clamp(18px, 2.35vw, 30px);
+  border-radius: var(--radius);
+  background: var(--home-mint);
+}
+
+.home-advantages-grid article:nth-child(2) { background: #f8edc9; }
+.home-advantages-grid article:nth-child(3) { background: #f7dfd4; }
+.home-advantages-grid article:nth-child(4) { background: #ece2f0; }
+
+.home-advantages-grid .piece {
+  width: 32px;
+  margin-bottom: 15px;
+}
+
+.home-advantages-grid h3,
+.home-admission-grid h3 {
+  font-size: clamp(1.2rem, 2.05vw, 1.65rem);
+  letter-spacing: -.025em;
+  line-height: 1.15;
+}
+
+.home-advantages-grid p,
+.home-admission-grid p {
+  margin-top: 10px;
+  color: var(--ink);
+}
+
+.home-admission {
+  padding-bottom: clamp(44px, 6vw, 84px);
+}
+
+.home-admission-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.home-admission-grid article {
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+  background: #f3eadf;
+}
+
+.home-admission-grid p {
+  flex: 1;
+}
+
+.home-admission-grid .button {
+  margin-top: 17px;
+}
+
+.family-adaptation {
+  background: #edf3e3;
+}
+
+.family-adaptation-layout,
+.home-traditions-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, .95fr);
+  gap: clamp(24px, 6vw, 86px);
+  align-items: center;
+}
+
+.family-adaptation h2,
+.home-traditions h2 {
+  margin-block: 14px 19px;
+  letter-spacing: -.045em;
+  line-height: 1.04;
+}
+
+.family-adaptation p:not(.eyebrow) {
+  max-width: 45ch;
+  color: var(--ink);
+}
+
+.family-adaptation .button {
+  margin-top: 22px;
+}
+
+.family-adaptation-steps {
+  list-style: none;
+  counter-reset: adaptation;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 12px;
+}
+
+.family-adaptation-steps li {
+  counter-increment: adaptation;
+  display: grid;
+  grid-template-columns: 2.6rem 1fr;
+  gap: 3px 12px;
+  align-items: start;
+  padding: clamp(14px, 2vw, 20px);
+  border-radius: 20px;
+  background: var(--paper);
+}
+
+.family-adaptation-steps li::before {
+  content: counter(adaptation);
+  grid-row: span 2;
+  display: grid;
+  place-items: center;
+  width: 2.3rem;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #dae4ca;
+  font-weight: 700;
+}
+
+.family-adaptation-steps span {
+  grid-column: 2;
+  color: var(--ink);
+}
+
+.home-traditions {
+  background: #f6e4d9;
+}
+
+.home-traditions img {
+  aspect-ratio: 1.32;
+  object-fit: cover;
+  border-radius: 24px 24px 40% 24px;
+}
+
+.home-traditions figcaption {
+  margin-top: 8px;
+  color: var(--muted);
+  font-size: .875rem;
+}
+
+.home-traditions dl {
+  display: grid;
+  gap: 13px;
+  margin: 0;
+}
+
+.home-traditions dt {
+  font-weight: 700;
+}
+
+.home-traditions dd {
+  margin: 1px 0 0;
+  color: var(--ink);
+}
+
+.home .story {
+  padding-top: var(--space);
+}
+
+@media (max-width: 930px) {
+  .home-advantages-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .home-admission-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .home-advantages-grid,
+  .family-adaptation-layout,
+  .home-traditions-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .home-traditions figure {
+    grid-row: 2;
   }
 }

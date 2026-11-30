@@ -305,3 +305,85 @@ a[data-document]:hover { background: var(--paper); border-color: var(--plum); }
 .team-roles div { border-top: 1px solid var(--line); padding-top: 8px; }
 .team-roles dt { font-weight: 700; }
 .team-roles dd { margin: 0; color: var(--muted); font-size: .875rem; }
+
+.family-admission { background: #f8ead2; }
+.family-team, .family-branch-team { background: #e3eee7; }
+
+.family-info-grid .info-card {
+  background: var(--paper);
+}
+
+.family-info-grid .info-card > .button {
+  margin-top: auto;
+}
+
+.family-info-grid .info-card > p:has(+ .button) {
+  margin-bottom: 17px;
+}
+
+.family-info-grid h3 {
+  letter-spacing: -.025em;
+  line-height: 1.15;
+}
+
+.family-info-grid .team-location {
+  color: var(--muted);
+  font-size: .9rem;
+}
+
+.family-branch-hero h1,
+.family-team-hero h1 {
+  letter-spacing: -.044em;
+  line-height: 1.04;
+}
+
+.family-related { margin-top: 14px; }
+
+.family-photos {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.family-photos a,
+.family-photos a:first-child {
+  grid-column: auto;
+  text-decoration: none;
+}
+
+.family-photos a img,
+.family-photos a:first-child img {
+  height: auto;
+  aspect-ratio: 1.43;
+  object-fit: cover;
+}
+
+.family-photos a span {
+  display: block;
+  padding: 8px 1px;
+  font-weight: 700;
+}
+
+.education-overview {
+  margin-block: 8px 23px;
+  padding: clamp(17px, 3vw, 28px);
+  border-radius: 20px;
+  background: #e5eee6;
+}
+
+.education-overview p {
+  max-width: 65ch;
+}
+
+.education-overview .button {
+  margin-top: 10px;
+}
+
+@media (max-width: 600px) {
+  .family-photos {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+  }
+
+  .family-photos a:first-child {
+    grid-column: auto;
+  }
+}

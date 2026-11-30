@@ -54,7 +54,7 @@
 }
 *, *::before, *::after { box-sizing: border-box; }
 [hidden] { display: none !important; }
-html { scroll-behavior: smooth; scroll-padding-top: 98px; }
+html { scroll-padding-top: 98px; }
 body { margin: 0; font-size: 1rem; line-height: 1.55; }
 body:has(dialog[open]) { overflow: hidden; }
 h1, h2, h3, p, figure, blockquote { margin: 0; }
@@ -103,7 +103,7 @@ button { font: inherit; color: inherit; }
 .hero-copy { z-index: 1; padding-block: 20px; }
 .hero .eyebrow { margin-bottom: 23px; }
 .brand-seed { width: 14px; height: 14px; border-radius: 2px 14px 2px 14px; background: var(--green); rotate: -12deg; flex: none; }
-.hero h1 { font-size: clamp(3.7rem, 6.45vw, 6.65rem); letter-spacing: -.081em; line-height: .98; }
+.hero h1 { font-size: clamp(3.7rem, 6.45vw, 6.65rem); letter-spacing: -.018em; line-height: 1.04; }
 .hero h1 > span { display: block; }
 .hero-period { color: var(--coral); padding-inline-start: .015em; }
 .hero-description { margin-block: 24px 26px; max-width: 390px; font-size: clamp(1.06rem, 1.5vw, 1.25rem); color: var(--ink); }
@@ -237,11 +237,6 @@ details > p { padding: 0 30px 18px 0; color: var(--ink); }
 @media (min-width: 1010px) {
   .wide-only { display: block; }
 }
-@media (min-width: 801px) {
-  .hero-copy { animation: arrive .55s ease-out both; }
-  .hero-stage { animation: arrive .65s ease-out both; }
-}
-@keyframes arrive { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
 @media (max-width: 1000px) {
   .header-inner { gap: 12px; }
   .nav { gap: 15px; }

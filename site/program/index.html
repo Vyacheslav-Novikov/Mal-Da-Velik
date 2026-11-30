@@ -3,12 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Как проходит день в садах «Мал да велик». Утренний круг, центры активности, свободная игра, прогулки и развивающие занятия по программе «ПРОдетей».">
+  <meta name="description" content="Как устроена программа «ПРОдетей» в садах «Мал да велик». Утренний круг, центры активности и методики дошкольного образования.">
   <meta name="theme-color" content="#fbf8f2">
   <title>Программа «ПРОдетей» в детских садах «Мал да велик»</title>
   <link rel="icon" href="../assets/favicon.png" type="image/png">
-  <link rel="stylesheet" href="../styles.css">
-  <link rel="stylesheet" href="../pages.css?v=ebb49536">
+  <link rel="stylesheet" href="../styles.css?v=0517eb4a">
+  <link rel="stylesheet" href="../pages.css?v=41b5090d">
+  <link rel="stylesheet" href="program.css?v=9f0fcf67">
   <script src="../site.js?v=5af42d95" defer></script>
 </head>
 <body class="page" id="top">
@@ -38,23 +39,108 @@
       <a class="button button-outline header-cta" href="../contacts/index.html">На экскурсию</a>
     </div>
   </header>
-  <main id="main">
+  <main class="learning" id="main">
     <nav class="shell breadcrumbs" aria-label="Путь к странице"><a href="../index.html">Главная</a><span aria-current="page">Программа</span></nav>
-    <section class="shell page-hero page-hero-split " aria-labelledby="page-title">
-      <div><p class="eyebrow">Дошкольное образование</p><h1 id="page-title">Программа «ПРОдетей»</h1><p class="lede">Через игру дети учатся выбирать занятие, планировать, договариваться и рассказывать о том, что узнали.</p><div class="actions"><a class="button button-primary" href="#methods">Посмотреть методики</a><a class="button button-outline" href="../activities/index.html">Дополнительные занятия</a></div></div>
-      <img src="../assets/classroom.webp" alt="Дети играют и занимаются вместе" width="1050" height="695" fetchpriority="high">
+    <section class="shell learning-hero" aria-labelledby="page-title">
+      <div class="learning-hero-copy">
+        <p class="eyebrow">Дошкольное образование</p>
+        <h1 id="page-title">Программа <span>«ПРОдетей»</span></h1>
+        <p class="learning-lede">Дети учатся выбирать интересное занятие, самостоятельно планировать свой день и делиться открытиями. В основе программы — идеи Л. С. Выготского.</p>
+        <div class="actions">
+          <a class="button button-primary" href="#methods">Посмотреть методики</a>
+          <a class="button button-outline" href="../activities/index.html">Дополнительные занятия</a>
+        </div>
+      </div>
+      <figure class="learning-hero-photo">
+        <img src="../assets/classroom.webp" alt="Дети играют вместе на ковре в группе" width="1300" height="866" fetchpriority="high">
+      </figure>
     </section>
-    <section class="page-section band" id="methods"><div class="shell"><h2>Как дети учатся через игру</h2><div class="info-grid">
-<article class="info-card info-color"><h3>Планирование в центрах активности</h3><p>Дети выбирают задачу, намечают план и работают небольшими группами. В центрах можно строить, рисовать, исследовать природу или играть по ролям.</p></article>
-<article class="info-card info-color"><h3>Лаборатория историй</h3><p>Педагог читает с детьми истории, обсуждает героев и события. Дети учатся пересказывать и придумывать собственные сюжеты.</p></article>
-<article class="info-card info-color"><h3>Линейный календарь</h3><p>Дети отмечают прошедшие и будущие события, замечают порядок дней и осваивают счёт.</p></article>
-<article class="info-card info-color"><h3>Графическая практика</h3><p>Задания с линиями и формами помогают развивать координацию и готовить руку к письму.</p></article>
-<article class="info-card info-color"><h3>Волшебная лупа</h3><p>Дети всматриваются в детали знакомых предметов, описывают увиденное и задают вопросы.</p></article>
-<article class="info-card info-color"><h3>Загадки</h3><p>Ребята сравнивают признаки предметов, предлагают догадки и объясняют, почему выбрали свой ответ.</p></article>
-    </div></div></section>
-    <section class="shell page-section"><h2>Планы и программы садов</h2><p class="intro">Образовательные программы, учебные планы, графики и методические документы открываются в сведениях о выбранном саде.</p>
-      <nav class="quick-nav" aria-label="Образовательные программы филиалов"><a href="../sveden/murino/index.html#education">Мурино</a><a href="../sveden/kudrovo/index.html#education">Кудрово</a><a href="../sveden/kondr/index.html#education">Кондратьевский</a></nav>
+
+    <section class="shell learning-day" id="day" aria-labelledby="day-title">
+      <h2 id="day-title">Как проходит день в группе</h2>
+      <div class="learning-day-grid">
+        <article class="learning-day-card learning-day-morning">
+          <h3>Утренний круг</h3>
+          <p>Педагоги и дети делятся новостями, учатся ориентироваться в календаре и планируют день. Воспитатель рассказывает, какие задания ждут ребят.</p>
+        </article>
+        <article class="learning-day-card learning-day-centers">
+          <h3>Центры активности</h3>
+          <p>Ребята выбирают занятия с помощью колеса выбора и цветных прищепок. Так собираются небольшие группы по интересам.</p>
+          <details class="learning-centers">
+            <summary>Какие есть центры</summary>
+            <ul>
+              <li>Наука и природа</li>
+              <li>Грамота и письмо</li>
+              <li>Строительство</li>
+              <li>Сюжетно-ролевая игра</li>
+              <li>Математика</li>
+              <li>Искусство</li>
+            </ul>
+            <p>Дети работают самостоятельно. Педагоги рядом, чтобы ответить на вопросы и помочь в организации.</p>
+          </details>
+        </article>
+        <article class="learning-day-card learning-day-after">
+          <h3>Второй круг</h3>
+          <p>После занятий ребята снова собираются в круг. Они делятся открытиями и впечатлениями, рассказывают, что было легко, а над чем пришлось попотеть.</p>
+        </article>
+      </div>
     </section>
+
+    <section class="learning-methods" id="methods" aria-labelledby="methods-title">
+      <div class="shell learning-methods-inner">
+        <div class="learning-methods-heading">
+          <h2 id="methods-title">Методики «ПРОдетей»</h2>
+          <img src="../assets/gallery/reading-together.jpg" alt="Дети листают книги за столом в группе" width="2708" height="1800" loading="lazy">
+        </div>
+        <div class="learning-method-list">
+          <details>
+            <summary><span>Планирование работы в центрах активности <small>Самостоятельность и умение принимать решения</small></span></summary>
+            <p>Дети сами планируют свою работу в разных тематических центрах. Так они учатся проявлять инициативу и выбирать занятие по интересам.</p>
+          </details>
+          <details>
+            <summary><span>Модель письма для планирования работы в центрах <small>Помогает составить план и выполнить его</small></span></summary>
+            <p>Модель помогает детям чётко структурировать планы и реализовывать их на практике. Так ребята учатся ставить цели и организовывать свою работу.</p>
+          </details>
+          <details>
+            <summary><span>Графическая практика <small>Мелкая моторика и подготовка руки к письму</small></span></summary>
+            <p>Через графические задания дети развивают координацию движений и творческие способности.</p>
+          </details>
+          <details>
+            <summary><span>Загадки <small>Логическое мышление и нестандартные решения</small></span></summary>
+            <p>Ребята сравнивают признаки предметов, предлагают догадки и объясняют, почему выбрали свой ответ.</p>
+          </details>
+          <details>
+            <summary><span>Линейный календарь <small>Первые представления о времени и счёте</small></span></summary>
+            <p>Дети отмечают прошедшие и будущие события и замечают порядок дней. Календарь помогает развивать математические и логические представления.</p>
+          </details>
+          <details>
+            <summary><span>Лаборатория историй <small>Понимание текста, внимание и память</small></span></summary>
+            <p>Педагог читает с детьми истории и обсуждает героев и события. Ребята пересказывают и придумывают свои сюжеты, расширяя словарный запас.</p>
+          </details>
+          <details>
+            <summary><span>Волшебная лупа <small>Наблюдательность, речь и словарный запас</small></span></summary>
+            <p>Дети всматриваются в детали знакомых предметов, описывают увиденное и задают вопросы. Так они больше узнают об окружающем мире и учатся общаться.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <div class="shell learning-resources">
+      <section class="learning-resource learning-documents" id="documents" aria-labelledby="documents-title">
+        <h2 id="documents-title">Планы и программы садов</h2>
+        <p>Образовательные программы, учебные планы и графики по филиалам.</p>
+        <nav class="quick-nav" aria-label="Образовательные программы филиалов">
+          <a href="../sveden/murino/index.html#education">Мурино</a>
+          <a href="../sveden/kudrovo/index.html#education">Кудрово</a>
+          <a href="../sveden/kondr/index.html#education">Кондратьевский</a>
+        </nav>
+      </section>
+      <section class="learning-resource learning-lego" id="lego" aria-labelledby="program-lego-title">
+        <h2 id="program-lego-title">LEGO-конструирование</h2>
+        <p>Дополнительные занятия с LEGO Education в Мурино и на Кондратьевском.</p>
+        <div class="actions"><a class="button button-primary" href="../activities/index.html#lego">Посмотреть группы LEGO</a></div>
+      </section>
+    </div>
   </main>
   <footer class="footer">
     <div class="shell">
