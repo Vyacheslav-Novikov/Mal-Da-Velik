@@ -310,6 +310,41 @@
   color: var(--ink);
 }
 
+.home-quality-mark {
+  width: clamp(84px, 8vw, 108px);
+  height: auto;
+  margin-bottom: 15px;
+  border-radius: 6px;
+}
+
+.home-ecers-details {
+  margin-top: 16px;
+  border-top: 1px solid var(--line);
+}
+
+.home-advantages-grid article:has(> .home-ecers-details[open]) + article {
+  align-self: start;
+}
+
+.home-ecers-text {
+  padding-bottom: 16px;
+}
+
+.home-ecers-text h4 {
+  margin: 16px 0 0;
+  font-size: 1.06rem;
+}
+
+.home-ecers-text ol {
+  margin-block: 10px 16px;
+  padding-inline-start: 1.35em;
+  color: var(--ink);
+}
+
+.home-ecers-text li + li {
+  margin-top: 6px;
+}
+
 .home-admission {
   padding-bottom: clamp(44px, 6vw, 84px);
 }

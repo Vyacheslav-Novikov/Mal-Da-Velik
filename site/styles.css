@@ -94,7 +94,11 @@ button { font: inherit; color: inherit; }
 .hero-steps { position: absolute; left: -4%; bottom: 0; width: 27%; aspect-ratio: 1; background: var(--yellow); clip-path: polygon(0 68%,33% 68%,33% 35%,66% 35%,66% 0,100% 0,100% 100%,0 100%); z-index: 2; }
 .hero-orbit { position: absolute; z-index: 2; left: 0; top: 14%; width: 12%; aspect-ratio: 1; border: 2px solid var(--plum); border-right-color: transparent; border-radius: 50%; rotate: 38deg; }
 .hero-arch { position: absolute; z-index: 2; bottom: 2%; right: -1%; width: 25%; aspect-ratio: 1.7; border-radius: 100% 100% 0 0 / 150% 150% 0 0; border: clamp(12px, 2vw, 30px) solid var(--blue); border-bottom: 0; rotate: -10deg; }
-.hero-flower { position: absolute; top: 9%; right: 2%; z-index: 2; width: 15%; }
+.hero-flower { position: absolute; top: 9%; right: 2%; z-index: 2; display: grid; grid-template-columns: repeat(2, 1fr); width: 15%; aspect-ratio: 1; rotate: 14deg; }
+.hero-flower i { background: var(--coral); border-radius: 50% 50% 12% 50%; }
+.hero-flower i:nth-child(2) { rotate: 90deg; }
+.hero-flower i:nth-child(3) { rotate: -90deg; }
+.hero-flower i:nth-child(4) { rotate: 180deg; }
 
 .fact-strip { margin: 0; list-style: none; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-block: 1px solid var(--line); }
 .fact-strip li { padding: 20px clamp(10px, 2vw, 28px); display: flex; align-items: center; gap: clamp(10px, 1.5vw, 19px); min-width: 0; }
@@ -109,11 +113,6 @@ button { font: inherit; color: inherit; }
 .piece-seed { border-radius: 4px 100% 4px 100%; background: var(--leaf); rotate: -15deg; }
 .piece-frame { border: 7px solid var(--plum-light); }
 .piece-disc { border-radius: 50%; background: var(--yellow); }
-:is(.hero-flower, .piece-flower) { display: grid; grid-template-columns: repeat(2, 1fr); aspect-ratio: 1; rotate: 14deg; }
-:is(.hero-flower, .piece-flower) > i { background: var(--coral); border-radius: 50% 50% 12% 50%; }
-:is(.hero-flower, .piece-flower) > i:nth-child(2) { rotate: 90deg; }
-:is(.hero-flower, .piece-flower) > i:nth-child(3) { rotate: -90deg; }
-:is(.hero-flower, .piece-flower) > i:nth-child(4) { rotate: 180deg; }
 
 .program-layout { display: grid; grid-template-columns: 1.04fr .96fr; align-items: start; gap: clamp(24px, 5vw, 78px); }
 .program-photo { position: relative; }
