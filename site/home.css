@@ -296,8 +296,6 @@
 .home-advantages-grid h3,
 .home-admission-grid h3 {
   font-size: clamp(1.2rem, 2.05vw, 1.65rem);
-  letter-spacing: -.025em;
-  line-height: 1.15;
 }
 
 .home-advantages-grid p,
@@ -344,8 +342,6 @@
 .family-adaptation h2,
 .home-traditions h2 {
   margin-block: 14px 19px;
-  letter-spacing: -.045em;
-  line-height: 1.04;
 }
 
 .family-adaptation p:not(.eyebrow) {

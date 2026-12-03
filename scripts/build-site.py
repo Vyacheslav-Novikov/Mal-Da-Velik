@@ -1,4 +1,5 @@
 import argparse
+from hashlib import sha256
 from html import escape, unescape
 import json
 from pathlib import Path
@@ -90,6 +91,10 @@ def structured_data(base_url, page_url, page_path):
 
 def build(base_url, output, production):
     shutil.copytree(SITE, output, ignore=shutil.ignore_patterns(".DS_Store"))
+    stylesheet_versions = {
+        file.resolve(): sha256(file.read_bytes()).hexdigest()[:8]
+        for file in output.rglob("*.css")
+    }
     sitemap = ElementTree.Element("urlset", xmlns="http://www.sitemaps.org/schemas/sitemap/0.9")
 
     for page in sorted(output.rglob("index.html")):
@@ -127,6 +132,10 @@ def build(base_url, output, production):
             lambda match: match[1] or "./",
             source,
         )
+        for href, path in re.findall(r'<link rel="stylesheet" href="(([^"?]+\.css)(?:\?v=[a-f0-9]+)?)"', source):
+            version = stylesheet_versions.get((page.parent / path).resolve())
+            if version:
+                source = source.replace(f'<link rel="stylesheet" href="{href}"', f'<link rel="stylesheet" href="{path}?v={version}"')
         page.write_text(source, encoding="utf-8")
 
     if production:

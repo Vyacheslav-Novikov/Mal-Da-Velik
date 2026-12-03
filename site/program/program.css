@@ -9,8 +9,6 @@
 
 .learning h2 {
   font-size: clamp(2.15rem, 4.65vw, 4.25rem);
-  line-height: 1.06;
-  letter-spacing: -.055em;
 }
 
 .learning-hero {
@@ -30,8 +28,6 @@
 .learning-hero h1 {
   margin-top: 12px;
   font-size: clamp(2.45rem, 5.8vw, 5.4rem);
-  line-height: .98;
-  letter-spacing: -.065em;
 }
 
 .learning-hero h1 span {
