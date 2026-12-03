@@ -311,10 +311,9 @@
 }
 
 .home-quality-mark {
-  width: clamp(84px, 8vw, 108px);
-  height: auto;
+  display: block;
   margin-bottom: 15px;
-  border-radius: 6px;
+  color: #62b82e;
 }
 
 .home-ecers-details {
