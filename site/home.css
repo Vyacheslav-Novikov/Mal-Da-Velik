@@ -288,6 +288,12 @@
 .home-advantages-grid article:nth-child(3) { background: #f7dfd4; }
 .home-advantages-grid article:nth-child(4) { background: #ece2f0; }
 
+@media (min-width: 931px) {
+  .home-advantage-wide {
+    grid-column: span 2;
+  }
+}
+
 .home-advantages-grid .piece {
   width: 32px;
   margin-bottom: 15px;
