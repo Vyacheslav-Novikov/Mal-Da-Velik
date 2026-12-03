@@ -4,6 +4,31 @@
   --home-peach: #f5d9ca;
 }
 
+.home .hero-stage {
+  aspect-ratio: 1.28;
+}
+
+.home .hero-picture img {
+  object-position: right center;
+}
+
+.home .hero-steps {
+  left: -2%;
+  bottom: -1%;
+  width: 20%;
+}
+
+.home .hero-flower {
+  top: 2%;
+  right: -1%;
+  width: 12%;
+}
+
+.home .hero-arch {
+  bottom: -2%;
+  width: 21%;
+}
+
 .home .hero-sun {
   top: 3%;
   right: -1%;
