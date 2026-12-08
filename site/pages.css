@@ -309,21 +309,35 @@ a[data-document]:hover { background: var(--paper); border-color: var(--plum); }
 .family-admission { background: #f8ead2; }
 .family-team, .family-branch-team { background: #e3eee7; }
 
-.kondr-people .person-photo { aspect-ratio: 4 / 5; }
-.kondr-people .person-photo img {
+.branch-portraits .person-photo { aspect-ratio: 4 / 5; }
+.branch-portraits .person-photo img {
   object-position: var(--portrait-position, center);
   transform: scale(var(--portrait-zoom, 1));
   transform-origin: var(--portrait-origin, center);
 }
-.kondr-people .person-info { padding: clamp(13px, 1.4vw, 20px); }
-.kondr-people .person h3 { font-size: clamp(1rem, 1.65vw, 1.3rem); }
+.branch-portraits .person-info { padding: clamp(13px, 1.4vw, 20px); }
+.branch-portraits .person h3:not(.person-role),
+.branch-portraits .person-names { font-size: clamp(1rem, 1.65vw, 1.3rem); }
+.branch-portraits h3.person-role { margin: 0; line-height: 1.6; }
+.person-names { list-style: none; margin: 4px 0 0; padding: 0; font-weight: 700; line-height: 1.2; overflow-wrap: anywhere; }
+.person-names li + li { margin-top: .5em; }
+
+.branch-team-groups {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin-top: clamp(12px, 2vw, 25px);
+}
+.branch-team-groups .person-photo { aspect-ratio: 4 / 3; }
 
 @media (min-width: 1100px) {
-  .kondr-people { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  .branch-portraits { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+}
+
+@media (max-width: 600px) {
+  .branch-team-groups { grid-template-columns: minmax(0, 1fr); }
 }
 
 @media (max-width: 359px) {
-  .kondr-people { grid-template-columns: minmax(0, 1fr); }
+  .branch-portraits { grid-template-columns: minmax(0, 1fr); }
 }
 
 .family-info-grid .info-card {
