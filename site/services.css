@@ -1,7 +1,7 @@
 .service-page h1 { font-size: clamp(2.5rem, 4.6vw, 4.25rem); line-height: 1.07; text-wrap: balance; }
 .service-page h1 span { white-space: nowrap; }
 .service-page h2 { font-size: clamp(1.85rem, 3.75vw, 3.3rem); margin-bottom: 28px; }
-.service-page h3 { font-size: clamp(1.3rem, 2vw, 1.68rem); }
+.service-page main h3 { font-size: clamp(1.3rem, 2vw, 1.68rem); }
 .service-page .actions { gap: 10px; }
 .service-page a { text-underline-offset: 4px; }
 .course-top { display: grid; grid-template-columns: 1.07fr 1fr; gap: 6%; align-items: center; padding-block: clamp(32px, 4vw, 60px); }
@@ -24,6 +24,7 @@
 .motif-steps i { background: var(--blue); clip-path: polygon(0 68%,33% 68%,33% 35%,66% 35%,66% 0,100% 0,100% 100%,0 100%); }
 .course-terms { border-block: 1px solid var(--line); padding: 22px 0 18px; }
 .course-terms dl { display: grid; grid-template-columns: 1fr 1fr 1.2fr; margin: 0; }
+.course-terms dl + dl { margin-top: 18px; padding-top: 18px; border-top: 1px solid var(--line); }
 .course-terms dl div { padding-right: 18px; }
 .course-terms dl div + div { padding-left: clamp(20px, 3vw, 45px); border-left: 1px solid var(--line); }
 .course-terms dt { color: var(--muted); font-size: .9rem; }
@@ -62,6 +63,7 @@
   .service-page .actions .button { padding-inline: 15px; }
 }
 @media (max-width: 640px) {
+  .service-page .footer-address h3 { font-size: clamp(.875rem, 4.35vw, 1.14rem); }
   .course-terms dl { grid-template-columns: 1fr; gap: 14px; }
   .course-terms dl div, .course-terms dl div + div { border: 0; padding: 0; }
   .course-terms strong { margin-bottom: 2px; }
