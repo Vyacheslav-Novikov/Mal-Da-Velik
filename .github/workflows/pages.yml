@@ -29,7 +29,7 @@ jobs:
       - name: Check out the design preview
         uses: actions/checkout@v6
         with:
-          ref: 7a2421f716f7476e5bae8c03c48cb1641e264f0c
+          ref: 5a46424ca51f56d88316188b46e6d80e236270be
           path: design-preview
           persist-credentials: false
       - name: Build the design preview
