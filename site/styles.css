@@ -298,3 +298,106 @@ details > p { padding: 0 30px 18px 0; color: var(--ink); }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
 }
+
+/* Optional maps and video */
+.cookie-bar {
+  position: fixed;
+  z-index: 4;
+  inset-inline: 0;
+  bottom: max(18px, env(safe-area-inset-bottom));
+  margin: auto;
+  width: min(680px, calc(100% - 24px));
+  display: grid;
+  grid-template-columns: 40px 1fr auto;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 16px 14px 19px;
+  color: var(--ink);
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  box-shadow: 0 5px 24px #43004118;
+  font-size: .9rem;
+  line-height: 1.4;
+  max-height: 60dvh;
+  overflow: auto;
+}
+.cookie-bar p { text-wrap: initial; }
+.cookie-mark { width: 100%; }
+.cookie-link {
+  border: 0;
+  padding: 0;
+  color: var(--plum);
+  font-weight: 700;
+  background: transparent;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+.cookie-link:hover { color: var(--plum-light); }
+.footer-nav .cookie-link { min-height: 44px; }
+.cookie-actions { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+.cookie-actions .button { min-height: 44px; padding: 9px 17px; font-size: .9rem; }
+body:has(dialog[open]) .cookie-bar { visibility: hidden; }
+.cookie-dialog h2 { font-size: clamp(1.22rem, 6vw, 1.6rem); }
+.cookie-dialog .cookie-status:empty { display: none; }
+.cookie-dialog p { font-size: .94rem; line-height: 1.45; margin-top: 12px; color: var(--ink); }
+.cookie-dialog a { text-underline-offset: 3px; }
+.cookie-dialog .cookie-status { color: var(--plum); font-weight: 700; }
+.cookie-dialog .cookie-actions { margin-top: 18px; }
+.embed-prompt.map, .embed-prompt.media-player {
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 16px;
+  padding: 20px;
+  background: #d9ebe5;
+  text-align: center;
+}
+.embed-prompt.media-player { background: #f5e4d8; }
+.embed-prompt p { max-width: 35ch; font-size: .94rem; color: var(--ink); }
+.embed-prompt .button { padding: 10px 16px; min-height: 44px; }
+html:has(.cookie-bar:not([hidden])) { scroll-padding-bottom: var(--cookie-space); }
+body:has(.cookie-bar:not([hidden])) .footer { padding-bottom: var(--cookie-space); }
+:root { --cookie-space: calc(118px + env(safe-area-inset-bottom)); }
+
+@media (max-width: 650px) {
+  :root { --cookie-space: calc(163px + env(safe-area-inset-bottom)); }
+  .cookie-bar {
+    grid-template-columns: 32px 1fr;
+    width: min(410px, calc(100% - 20px));
+    padding: 13px;
+    gap: 10px;
+    bottom: max(10px, env(safe-area-inset-bottom));
+    border-radius: 20px;
+    font-size: .875rem;
+  }
+  .cookie-bar .cookie-actions { grid-column: 1 / -1; }
+  .cookie-actions .button { padding-inline: 8px; }
+}
+@media (min-width: 1140px) {
+  .cookie-bar { margin-inline: auto max(24px, (100% - var(--content)) / 2); width: 640px; }
+}
+/* Keep the shortcuts under the home hero clear even on a first visit. */
+html:has(.home .cookie-bar) { --cookie-space: 17px; }
+@media (min-width: 601px) {
+  .home .hero:has(.cookie-bar:not([hidden])) { row-gap: 18px; padding-bottom: 22px; }
+  .home .cookie-bar { position: static; grid-column: 1 / -1; order: 1; margin-inline: auto; }
+}
+@media (min-width: 601px) and (min-height: 765px), (min-width: 1140px) and (min-height: 710px) {
+  .home .cookie-bar { position: sticky; }
+}
+@media (min-width: 1140px) and (max-height: 815px) {
+  .home .cookie-bar { margin-right: 0; }
+}
+@media (max-width: 600px) {
+  .home .cookie-bar { position: static; margin: -1px -7px; width: auto; }
+}
+@media (max-height: 520px) {
+  .cookie-bar { position: static; margin: 12px auto; }
+  :root { --cookie-space: 17px; }
+}
+@media (max-width: 350px) {
+  .cookie-dialog .dialog-inner { padding: 17px; }
+  .cookie-dialog p { font-size: .875rem; margin-top: 10px; }
+}

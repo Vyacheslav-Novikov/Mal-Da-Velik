@@ -133,6 +133,7 @@ def structured_data(base_url, page_url, page_path, source, description):
 
 def build(base_url, output, production):
     shutil.copytree(SITE, output, ignore=shutil.ignore_patterns(".DS_Store"))
+    script_version = sha256((output / "site.js").read_bytes()).hexdigest()[:8]
     stylesheet_versions = {
         file.resolve(): sha256(file.read_bytes()).hexdigest()[:8]
         for file in output.rglob("*.css")
@@ -174,6 +175,8 @@ def build(base_url, output, production):
             lambda match: match[1] or "./",
             source,
         )
+        source = re.sub(r'(<script src="(?:\.\./)*site\.js)(?:\?v=[a-f0-9]+)?(" defer>)',
+                        rf'\1?v={script_version}\2', source)
         for href, path in re.findall(r'<link rel="stylesheet" href="(([^"?]+\.css)(?:\?v=[a-f0-9]+)?)"', source):
             version = stylesheet_versions.get((page.parent / path).resolve())
             if version:
