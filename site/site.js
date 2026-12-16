@@ -88,6 +88,7 @@ const awardDialog = document.querySelector('#award-dialog');
 connectDialog(awardDialog, '[data-award]', (link) => {
   const title = link.dataset.award || link.querySelector('strong').textContent;
   const image = awardDialog.querySelector('img');
+  awardDialog.classList.toggle('dialog-wide', link.hasAttribute('data-wide'));
   awardDialog.querySelector('h2').textContent = title;
   image.alt = title;
   image.src = link.href;
