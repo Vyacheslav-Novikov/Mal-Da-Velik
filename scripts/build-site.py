@@ -5,7 +5,7 @@ import json
 from pathlib import Path
 import re
 import shutil
-from urllib.parse import urlsplit
+from urllib.parse import urljoin, urlsplit
 from xml.etree import ElementTree
 
 
@@ -38,8 +38,69 @@ BRANCHES = {
 }
 
 
-def structured_data(base_url, page_url, page_path):
+def preschool(base_url, branch):
+    details = BRANCHES[branch]
+    url = f"{base_url}gardens/{branch}/"
+    return {
+        "@type": "Preschool",
+        "@id": url + "#preschool",
+        "name": details["name"],
+        "url": url,
+        "image": f"{base_url}assets/{branch}.webp",
+        "parentOrganization": {"@id": f"{base_url}#organization"},
+        "telephone": details["phone"],
+        "openingHours": details["hours"],
+        "address": {
+            "@type": "PostalAddress",
+            "streetAddress": details["street"],
+            "addressLocality": details["locality"],
+            "addressRegion": details["region"],
+            "addressCountry": "RU",
+        },
+    }
+
+
+def program_data(base_url, page_url, page_path, source, description):
+    # Read the same headings and navigation used by visitors.
+    nav = re.search(r'<nav class="shell breadcrumbs".*?>(.*?)</nav>', source, re.S)[1]
+    links = re.findall(r'<a href="([^"]+)">([^<]+)</a>', nav)
+    current = re.search(r'<span aria-current="page">([^<]+)</span>', nav)[1]
+    crumbs = [
+        {"@type": "ListItem", "position": i, "name": unescape(label),
+         "item": urljoin(page_url, href.removesuffix("index.html") or "./")}
+        for i, (href, label) in enumerate(links, 1)
+    ]
+    crumbs.append({"@type": "ListItem", "position": len(crumbs) + 1,
+                   "name": unescape(current), "item": page_url})
+    graph = [{"@type": "BreadcrumbList", "@id": page_url + "#breadcrumbs",
+              "itemListElement": crumbs}]
+    if page_path.parts[0] == "gardens":
+        branch = page_path.parts[1]
+        graph.append({
+            "@type": "Service",
+            "@id": page_url + "#service",
+            "url": page_url,
+            "name": unescape(re.sub(r"</?span>", "", re.search(r'<h1 id="page-title">(.+?)</h1>', source)[1])),
+            "serviceType": unescape(current),
+            "description": description,
+            "provider": preschool(base_url, branch),
+            "areaServed": BRANCHES[branch]["locality"],
+        })
+    else:
+        courses = re.findall(r'href="([^"]+/podgotovka-k-shkole/index.html)">Курс ', source)
+        graph.append({"@type": "ItemList", "name": unescape(current),
+                      "itemListElement": [
+                          {"@type": "ListItem", "position": n,
+                           "url": urljoin(page_url, href.removesuffix("index.html"))}
+                          for n, href in enumerate(courses, 1)
+                      ]})
+    return {"@context": "https://schema.org", "@graph": graph}
+
+
+def structured_data(base_url, page_url, page_path, source, description):
     organization = {"@id": f"{base_url}#organization"}
+    if 'class="page service-page"' in source:
+        return program_data(base_url, page_url, page_path, source, description)
     if page_path == Path("index.html"):
         return {
             "@context": "https://schema.org",
@@ -66,26 +127,7 @@ def structured_data(base_url, page_url, page_path):
             ],
         }
     if page_path.parts[0] == "gardens" and len(page_path.parts) == 3:
-        branch = page_path.parent.name
-        details = BRANCHES[branch]
-        return {
-            "@context": "https://schema.org",
-            "@type": "Preschool",
-            "@id": f"{page_url}#preschool",
-            "name": details["name"],
-            "url": page_url,
-            "image": f"{base_url}assets/{branch}.webp",
-            "parentOrganization": organization,
-            "telephone": details["phone"],
-            "openingHours": details["hours"],
-            "address": {
-                "@type": "PostalAddress",
-                "streetAddress": details["street"],
-                "addressLocality": details["locality"],
-                "addressRegion": details["region"],
-                "addressCountry": "RU",
-            },
-        }
+        return {"@context": "https://schema.org", **preschool(base_url, page_path.parent.name)}
     return None
 
 
@@ -118,7 +160,7 @@ def build(base_url, output, production):
         head = [f'<meta property="{name}" content="{escape(value)}">' for name, value in social_tags.items()]
         if production:
             head.append(f'<link rel="canonical" href="{escape(page_url)}">')
-            data = structured_data(base_url, page_url, page_path)
+            data = structured_data(base_url, page_url, page_path, source, description)
             if data:
                 head.append(f'<script type="application/ld+json">{json.dumps(data, ensure_ascii=False)}</script>')
             ElementTree.SubElement(ElementTree.SubElement(sitemap, "url"), "loc").text = page_url
