@@ -202,7 +202,7 @@ function setupCookiePreferences() {
         <circle cx="25" cy="23" r="3.3"/><circle cx="21" cy="34" r="2.4"/><circle cx="34" cy="30" r="2.7"/></g>
       <circle cx="35" cy="6" r="3" fill="var(--coral)"/><circle cx="43" cy="13" r="2.3" fill="var(--peach)"/>
     </svg>
-    <p>Карты 2ГИС и видео YouTube могут использовать файлы cookie. <button type="button" class="cookie-link" aria-haspopup="dialog">Подробнее</button></p>
+    <p>Мы можем использовать файлы cookie. <button type="button" class="cookie-link" aria-haspopup="dialog">Подробнее</button></p>
     ${actions}`;
   const hero = document.querySelector('.home .hero-copy');
   (hero || document.querySelector('.header')).after(banner);
