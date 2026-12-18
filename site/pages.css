@@ -312,8 +312,10 @@ a[data-document]:hover { background: var(--paper); border-color: var(--plum); }
   font-size: clamp(1rem, 2vw, 1.5rem);
 }
 .dialog-wide img { max-height: none; }
+.award-dialog.dialog-portrait { width: min(100%, calc((100dvh - 104px) * 2 / 3)); }
 @media (orientation: landscape) and (max-height: 560px) {
   .award-dialog.dialog-wide { width: min(100%, 150dvh); }
+  .award-dialog.dialog-portrait { width: min(100%, 66.66dvh); }
   .dialog-wide h2 { position: absolute; clip-path: inset(50%); }
 }
 
@@ -388,6 +390,38 @@ a[data-document]:hover { background: var(--paper); border-color: var(--plum); }
   display: block;
   padding: 8px 1px;
   font-weight: 700;
+}
+
+.kudrovo-people { display: flex; flex-wrap: wrap; }
+.kudrovo-people .person { flex: 1 1 20%; min-width: 0; }
+.kudrovo-people .person-photo { display: block; cursor: zoom-in; }
+.kudrovo-people .person-photo:focus-visible { outline-offset: -4px; }
+.kudrovo-people .person-landscape .person-photo { aspect-ratio: 1.5; }
+
+@media (min-width: 1100px) {
+  .kudrovo-people .person { flex-basis: 17%; }
+  .kudrovo-people .person-landscape { flex-basis: 30%; }
+}
+@media (min-width: 760px) and (max-width: 1099px) {
+  .kudrovo-people .person:nth-child(n+5):nth-child(-n+8) .person-photo { aspect-ratio: 1.05; }
+}
+@media (max-width: 759px) {
+  .kudrovo-people .person { flex-basis: 45%; }
+}
+@media (min-width: 360px) and (max-width: 759px) {
+  .kudrovo-people .person:nth-child(n+5):nth-child(-n+6) .person-photo { aspect-ratio: 1.05; }
+}
+@media (max-width: 359px) {
+  .kudrovo-people .person { flex-basis: 100%; }
+}
+
+.family-photos.class-photos {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin-top: clamp(10px, 1.6vw, 23px);
+}
+.family-photos.class-photos a img { aspect-ratio: .9; }
+@media (max-width: 759px) {
+  .family-photos.class-photos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
 .education-overview {

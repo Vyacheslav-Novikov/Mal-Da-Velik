@@ -17,6 +17,9 @@
 .course-picture::before, .course-picture img { border-radius: 24px 24px 24px 26% / 24px 24px 24px 32%; }
 .course-picture img { aspect-ratio: 1.36; object-fit: cover; object-position: center 32%; }
 .course-picture img[src$="school-preparation.jpg"] { object-position: center 7%; aspect-ratio: 1.19; }
+.course-picture img[src$="kudrovo-school.webp"] { object-position: center top; aspect-ratio: .9; max-width: 460px; }
+.course-picture:has(img[src$="kudrovo-school.webp"]) { max-width: 460px; justify-self: center; }
+.course-picture img[src$="kudrovo-sand.webp"] { object-position: center 73%; }
 .course-picture img[src$="murino-music.jpg"] { aspect-ratio: 1.75; }
 .course-picture i { position: absolute; left: -4%; bottom: -4%; width: 18%; aspect-ratio: 1; background: var(--yellow); }
 .motif-sun i { border-radius: 50%; }
